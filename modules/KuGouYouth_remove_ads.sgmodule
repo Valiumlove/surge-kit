@@ -1,0 +1,23 @@
+#!name=酷狗概念版去广告
+#!desc=移除广告服务模块、播放器广告，精简乐库及搜索页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuGouYouth.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://gateway\.kugou\.com/ads\.service/ reject-dict
+(?i)^https://gateway\.kugou\.com/youth/v1/start_img/last\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/gateway\.kugou\.com\/youth\/v1\/yueku\/tab\?/i then response.json.jq(".data.responses |= map(select(.module == \"new_song_publish\" or .module == \"song_rank\"))")
+(?i)^https://gateway\.kugou\.com/ads\.gateway/ reject-dict
+(?i)^http://mobilelog\.kugou\.com/adtrackconfig\.json$ reject-dict
+(?i)^https://gateway\.kugou\.com/youth/v1/experiment/get_params\? reject-dict
+(?i)^https://gateway\.kugou\.com/youth/api/user/v1/init\? reject-dict
+(?i)^https://gateway\.kugou\.com/youth/v2/activity/task_list\? reject-dict
+(?i)^https://gateway\.kugou\.com/youth/v1/channel/tab_list\? reject-dict
+(?i)^https://gateway\.kugou\.com/goddess/v1/content/biz_list\? reject-dict
+
+[MITM]
+hostname = %APPEND% gateway.kugou.com

@@ -1,0 +1,18 @@
+#!name=纷玩岛去广告
+#!desc=移除开屏广告、弹窗广告、信息横幅推广、票夹页面横幅广告。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/LiveLab.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://api\.livelab\.com\.cn/pgc/advert/ reject-dict
+(?i)^https://api\.livelab\.com\.cn/search/appHotWords/app/queryHotWords$ reject-dict
+(?i)^https://api\.livelab\.com\.cn/appShow/hotSearch/app/rankList$ reject-dict
+(?i)^https://api\.livelab\.com\.cn/appShow/app/homepage/banners\?bannerModuleId=(82|84|53) reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.livelab\.com\.cn\/appShow\/app\/homepage\/modules\?tabId=5$/i then response.json.jq(".data |= map(select(.id | IN(51, 52, 81, 82, 83, 84)))")
+
+[MITM]
+hostname = %APPEND% api.livelab.com.cn

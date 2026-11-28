@@ -1,0 +1,18 @@
+#!name=网易邮箱大师去广告
+#!desc=移除网易邮箱大师开屏广告、签到任务提醒，精简侧拉抽屉和我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MailMaster.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/v2\/conf\.do$/i then response.json.delete(["data.functionOperatorInfoList", "data.memberOperator", "data.activityTabInfoList"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/config\/function\.do$/i then response.json.jq(".data.config[] |= if .result.tools then .result.tools |= map(select(.name == \"邮件追踪\" or .name == \"替身邮箱\")) else . end | del(.data.config[] | select(.functionName == \"Function-AD\"))")
+(?i)^https://dashi\.163\.com/task-center-api/fapi/task/list$ reject-dict
+(?i)^https://appconf\.mail\.163\.com/mailoperating/mailmaster/api/operator/get$ reject-dict
+
+[MITM]
+hostname = %APPEND% appconf.mail.163.com, dashi.163.com
