@@ -1,0 +1,20 @@
+#!name=IT之家去广告
+#!desc=过滤IT之家信息流广告和文末广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/IThome.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+# 原插件参数（Surge 无图形开关，已冻结为默认值；要改请改各脚本行 argument= 里的对应值）：
+#   removePinnedArticles（switch）默认=false — 移除置顶文章：启用后将移除置顶文章
+#   removeAllBanners（switch）默认=false — 移除全部横幅：启用后将移除全部横幅
+
+[URL Rewrite]
+(?i)^https?://dat\.ruanmei\.com/ithome/money/acd\.json$ reject
+
+[Script]
+IT之家去广告 = type=http-response, pattern=(?i)^https://napi\.ithome\.com/api/(news/indexv2/iphone/\d+|topmenu/getfeeds\?), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/IThome_remove_ads.js, requires-body=true, argument={"removeAllBanners": false, "removePinnedArticles": false}
+
+[MITM]
+hostname = %APPEND% napi.ithome.com, api.zuihuimai.com, dat.ruanmei.com

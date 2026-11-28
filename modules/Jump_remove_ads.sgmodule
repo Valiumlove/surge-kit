@@ -1,0 +1,24 @@
+#!name=Jump去广告
+#!desc=移除Jump开屏广告
+#!author=MoonYuki[https://github.com/MoonYuki]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jump.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[Rule]
+DOMAIN, zlsdk.1rtb.net, REJECT
+DOMAIN, jp.ad.gameley.com, REJECT
+DOMAIN, toblog.ctobsnssdk.com, REJECT
+DOMAIN, s3plus.meituan.net, REJECT
+DOMAIN, images.pinduoduo.com, REJECT
+DOMAIN, qh-material.taobao.com, REJECT
+DOMAIN-SUFFIX, admobile.top, REJECT
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:?\/\/switch.jumpvg.com\/jump\/getlaunchad\/v2$/i then response.json.jq("del(.data.adList)|.data.launchAd.showType=0")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:?\/\/switch.jumpvg.com\/jump\/recommend\/ad_conf$/i then response.json.jq(".data=[]")
+
+[MITM]
+hostname = %APPEND% switch.jumpvg.com
