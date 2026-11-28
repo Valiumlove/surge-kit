@@ -1,0 +1,23 @@
+#!name=启信宝去广告
+#!desc=移除开屏广告、应用内弹窗、首页轮播图、悬浮部件和个性化推荐信息流。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QiXinBao.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://appc\.qixin\.com/v4/general/getSearchPlaceholderRedirect$ reject-dict
+(?i)^https://appc-v6\.qixin\.com/v4/general/getAppFloatAd$ reject-dict
+(?i)^https://appc-v6\.qixin\.com/v4/general/getAppBanners$ reject-dict
+(?i)^https://appc-v6\.qixin\.com/v4/user/getUserActivitys$ reject-dict
+(?i)^https://appc-v6\.qixin\.com/v4/enterprise/homePageRecommend/recommendCard\d+ reject-dict
+(?i)^https://appc-v6\.qixin\.com/v4/user/getRecommendPersons$ reject-dict
+(?i)^https://appc-v6\.qixin\.com/v4/enterprise/getRecommendEnts$ reject-dict
+(?i)^https://appc-v6\.qixin\.com/v4/enterprise/getRecommendation$ reject-dict
+(?i)^https://appc-v6\.qixin\.com/v4/general/getAppBottomBanners$ reject-dict
+(?i)^https://qxb-minicode-pic-osscache\.qixin\.com/web/ reject
+
+[MITM]
+hostname = %APPEND% appc.qixin.com, appc-v6.qixin.com, qxb-minicode-pic-osscache.qixin.com

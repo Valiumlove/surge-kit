@@ -1,0 +1,24 @@
+#!name=摩托范去广告
+#!desc=移除开屏广告、弹窗广告、横幅广告、文末广告及相关文章推荐、广告下发，移除我的页面商品推荐，精简搜索页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MotorFans.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://api\.58moto\.com/advert/ reject-dict
+(?i)^https://api\.58moto\.com/mall/goods/self/list\? reject-dict
+(?i)^https://api\.58moto\.com/mall/goods/self/homeList\? reject-dict
+(?i)^https://api\.58moto\.com/forum/public/businessEssayController\.do$ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22025/i then response.body.mock("json", "{\"code\":0,\"msg\":\"success\"}", 200)
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22038/i then response.body.mock("json", "{\"code\":0,\"msg\":\"success\"}", 200)
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.58moto\.com\/forum\/public\/labelController\.do\?action=20112/i then response.body.mock("json", "{\"code\":0,\"msg\":\"success\"}", 200)
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.58moto\.com\/forum\/public\/businessEssayController\.do\?action=22004/i then response.json.delete("data.link")
+
+[Script]
+修改配置 = type=http-response, pattern=(?i)^https://api\.58moto\.com/expands/config/appWholeConfig\?key=app_whole_config$, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/MotorFans_remove_ads.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.58moto.com

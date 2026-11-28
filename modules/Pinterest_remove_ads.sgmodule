@@ -1,0 +1,15 @@
+#!name=Pinterest去广告
+#!desc=移除瀑布流、更多探索内容中的广告
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Pinterest.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.pinterest\.com\/v\d\/feeds\/home\/\?/i then response.json.jq(".data |= map(select(.is_promoted == false or .is_promoted == \"false\"))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.pinterest\.com\/v\d\/pins\/\d+\/related\/modules\/\?/i then response.json.jq(".data |= map(select(.is_promoted == false or .is_promoted == \"false\"))")
+
+[MITM]
+hostname = %APPEND% api.pinterest.com
