@@ -1,0 +1,25 @@
+#!name=YY去广告
+#!desc=移除开屏广告、应用内弹窗，精简底栏和我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YY_Voice.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[Rule]
+DOMAIN, splash.yy.com, REJECT
+DOMAIN, dsp-ad.yy.com, REJECT
+DOMAIN, ysad.yy.com, REJECT
+
+[URL Rewrite]
+(?i)^https://yyapp-fastnet\.yy\.com/dispatch\? reject-dict
+(?i)^https://data\.3g\.yy\.com/popup/topLiveCardPopup\? reject-dict
+(?i)^https://yyapp-act-entrance\.yy\.com/entrance/list\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/yyapp-idx\.yy\.com\/mobyy\/nav\/index\/idx\?/i then response.json.jq(".data[].modules |= map(select(.name != \"新版本滚动条\" and .name != \"通栏轮播\" and .name != \"新静默位\"))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/tab\.yy\.com\/tabs\?/i then response.json.delete("data.tabsForSelect")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/tab\.yy\.com\/tabs\?/i then response.json.jq(".data.tabs |= map(select(.alias == \"follow\" or .alias == \"im\" or .alias == \"me\"))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/personal-center\.yy\.com\/personalCenter\/list\?/i then response.json.jq(".data.modules |= map(select(.moduleName != \"Banner轮播\")) | .data.modules |= map(if has(\"entrances\") then .entrances |= map(select(.bizCode|IN(\"jishijiedaikuan\",\"duxiaoman2\",\"chongzhi\",\"freeData\")|not)) else . end)")
+
+[MITM]
+hostname = %APPEND% yyapp-act-entrance.yy.com, yyapp-fastnet.yy.com, personal-center.yy.com, tab.yy.com, data.3g.yy.com, yyapp-idx.yy.com

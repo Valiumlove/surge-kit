@@ -1,0 +1,30 @@
+#!name=YouTube双语翻译
+#!desc=字幕增强及双语翻译，支持Youtube Music歌词翻译。此插件需要置于YouTube去广告插件之下，且和YouTube去广告插件的歌词翻译冲突，不支持tvOS设备。
+#!author=VirgilClyne[https://github.com/VirgilClyne]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png
+#!category=功能增强
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+# 原插件参数（Surge 无图形开关，已冻结为默认值；要改请改各脚本行 argument= 里的对应值）：
+#   Type（select）默认=Official — 字幕类型：请选择要使用的字幕，双语字幕将使用您选择类型呈现。
+#   AutoCC（switch）默认=true — 自动显示翻译字幕：开启后总是自动开启显示字幕
+#   ShowOnly（switch）默认=true — 仅显示“自动翻译”字幕：开启后仅显示“自动翻译”后的字幕，不显原文字幕。
+#   Position（select）默认=Forward — 原文字幕位置：原文字幕的显示位置
+
+[Script]
+JSON·YouTube播放器请求 = type=http-request, pattern=(?i)^https?://(www|m|tv)\.youtube\.com/youtubei/v1/player\?(.*), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_request.js, requires-body=true, argument={"Type": "Official", "AutoCC": true, "ShowOnly": true, "Position": "Forward"}
+JSON·YouTube播放器响应 = type=http-response, pattern=(?i)^https?://(www|m|tv)\.youtube\.com/youtubei/v1/player\?(.*), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_response.js, requires-body=true, argument={"Type": "Official", "AutoCC": true, "ShowOnly": true, "Position": "Forward"}
+Proto·YouTube播放器请求 = type=http-request, pattern=(?i)^https?://youtubei\.googleapis\.com/youtubei/v1/player\?(.*), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_request.js, requires-body=true, binary-body-mode=true, argument={"Type": "Official", "AutoCC": true, "ShowOnly": true, "Position": "Forward"}
+Proto·YouTube播放器响应.proto = type=http-response, pattern=(?i)^https?://youtubei\.googleapis\.com/youtubei/v1/player\?(.*), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_response.js, requires-body=true, binary-body-mode=true, argument={"Type": "Official", "AutoCC": true, "ShowOnly": true, "Position": "Forward"}
+Proto·GetWatch响应 = type=http-response, pattern=(?i)^https?://youtubei\.googleapis\.com/youtubei/v1/get_watch\?(.*), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_response.js, requires-body=true, binary-body-mode=true, argument={"Type": "Official", "AutoCC": true, "ShowOnly": true, "Position": "Forward"}
+YouTube定时文本请求 = type=http-request, pattern=(?i)^https?://(www|m)\.youtube\.com/api/timedtext\?(.*), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_request.js, argument={"Type": "Official", "AutoCC": true, "ShowOnly": true, "Position": "Forward"}
+YouTube合成定时文本响应 = type=http-response, pattern=(?i)^https?://(www|m)\.youtube\.com/api/timedtext\?(.*)subtype=(Official|External), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Composite_Subtitles_response.js, requires-body=true
+YouTube翻译定时文本响应 = type=http-response, pattern=(?i)^https?://(www|m)\.youtube\.com/api/timedtext\?(.*)subtype=Translate, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_Translate_response.js, requires-body=true
+JSON·YouTube Music浏览请求 = type=http-request, pattern=(?i)^https?://music\.youtube\.com/youtubei/v1/browse\?(.*), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_request.js, requires-body=true, argument={"Type": "Official", "AutoCC": true, "ShowOnly": true, "Position": "Forward"}
+Proto·YouTube Music浏览请求 = type=http-request, pattern=(?i)^https?://youtubei\.googleapis\.com/youtubei/v1/browse\?(.*), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_request.js, requires-body=true, binary-body-mode=true, argument={"Type": "Official", "AutoCC": true, "ShowOnly": true, "Position": "Forward"}
+JSON·YouTube Music翻译歌词响应 = type=http-response, pattern=(?i)^https?://music\.youtube\.com/youtubei/v1/browse\?(.*)subtype=Translate, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_Translate_response.js, requires-body=true
+Proto·YouTube Music翻译歌词响应 = type=http-response, pattern=(?i)^https?://youtubei\.googleapis\.com/youtubei/v1/browse\?(.*)subtype=Translate, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/YouTube_Subtitles_Translate_response.js, requires-body=true, binary-body-mode=true
+
+[MITM]
+hostname = %APPEND% www.youtube.com, m.youtube.com, tv.youtube.com, music.youtube.com, youtubei.googleapis.com

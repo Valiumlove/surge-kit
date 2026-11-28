@@ -1,0 +1,20 @@
+#!name=有道翻译官去广告
+#!desc=移除开屏广告、横幅推广，精简首页。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YoudaoTrans.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://gorgon\.youdao\.com/gorgon/v2/request\.s reject-dict
+(?i)^https://gorgon\.youdao\.com/gorgon/brand/prefetch\.s reject-dict
+(?i)^https://gorgon\.youdao\.com/gorgon/request\.s reject-dict
+(?i)^https://fanyiguan-server\.youdao\.com/server/banner\? reject-dict
+(?i)^https://dict\.youdao\.com/vip/activity/fanyiguan/sevendayfree/imei\? reject-dict
+(?i)^https://dict\.youdao\.com/wordbook/recommend\?all=false reject-dict
+(?i)^https://api-overmind\.youdao\.com/openapi/get/luna/dict/trans_abtest/online/iOS\? reject-dict
+
+[MITM]
+hostname = %APPEND% gorgon.youdao.com, fanyiguan-server.youdao.com, api-overmind.youdao.com, dict.youdao.com
