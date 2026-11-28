@@ -1,0 +1,25 @@
+#!name=百度地图去广告
+#!desc=移除开屏广告、出行页面推广、周边页面推广、打车页面推广，精简我的页面。此插件需要IPA签名方可使用，App Store用户请勿使用此插件，务必点击下方主页链接查看详细教程。
+#!author=可莉🅥[https://getupnote.com/share/notes/zSn1ShBmzNYISKcTgjXE5oHMrNf2/34bf3aad-7872-497d-b239-198e27e8c84c]
+#!homepage=https://getupnote.com/share/notes/zSn1ShBmzNYISKcTgjXE5oHMrNf2/34bf3aad-7872-497d-b239-198e27e8c84c
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduMap.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://afd\.baidu\.com/afd/entry\?action=(update|query) reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/feed\/govui\/rich_content/i then response.json.delete("data")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/client\/noticebar\/get\?/i then response.json.delete("content.multi_data")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/(client\/)?usersystem\/mine\/page\?/i then response.json.replace("data", "{}")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads&type=user_home_new_service/i then response.json.delete("ads")
+(?i)^https://yongche\.baidu\.com/gomarketing/api/popup/getentrancecordovaurl$ reject-dict
+(?i)^https://yongche\.baidu\.com/goorder/passenger/cobuild/pull\? reject-dict
+(?i)^https://yongche\.baidu\.com/goorder/passenger/operationgirdle$ reject-dict
+(?i)^https://yongche\.baidu\.com/goorder/passenger/baseinfo$ reject-dict
+(?i)^https://ecom\.map\.baidu\.com/ad-ops/afd/popup\? reject-dict
+(?i)^https://maphotel\.baidu\.com/hotel/goextranet/activity/detail\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/living\/nearby\/api\?/i then response.json.delete(["Result.cards[1]", "Result.cards[4]", "Result.cards[5]", "Result.cards[9]"])
+
+[MITM]
+hostname = %APPEND% afd.baidu.com, newclient.map.baidu.com, yongche.baidu.com, ecom.map.baidu.com

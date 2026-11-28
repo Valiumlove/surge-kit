@@ -1,0 +1,29 @@
+#!name=36氪去广告
+#!desc=移除开屏广告、首页右上角运营位、信息流广告、文末广告，移除相关文章推荐、大家都在看及皮肤配置，精简搜索页面、我的页面及底栏。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/36Kr.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[Rule]
+DOMAIN, adx.36kr.com, REJECT
+DOMAIN, ad.jiemian.com, REJECT
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\?/i then response.json.delete(["data.contentConfig", "data.positionConfigList", "data.switchConfig.ios.sunrise_sign", "data.switchConfig.ios.sunrise_sunit_task", "data.switchConfig.ios.sunrise_sunit_mall", "data.switchConfig.ios.sunrise_distribution_icon", "data.secondFloorConfig"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/36kr\.com\/global\/sensors\/config\/iOS\.conf\?/i then response.json.replace("configs.disableSDK", true)
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\?/i then response.json.jq(".data.navList |= [ .[] | select(.navNick == \"home\" or .navNick == \"newsflash\" or .navNick == \"me\") ]")
+(?i)^https://gateway\.36kr\.com/api/mis/nav/me/recom\? reject-dict
+(?i)^https://gateway\.36kr\.com/api/mis/nav/search/hotword\? reject-dict
+(?i)^https://gateway\.36kr\.com/api/mis/nav/search/topicListV2\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/home\/subnav\/recom\?/i then response.json.jq(".data.bannerList |= map(select(.itemType != 0))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/home\/subnav\/flow\//i then response.json.delete("data.adItemList")
+(?i)^https://gateway\.36kr\.com/api/adx/ reject-dict
+(?i)^https://gateway\.36kr\.com/api/mis/page/article/recom\? reject-dict
+(?i)^https://gateway\.36kr\.com/api/mis/page/newsflash/recom\? reject-dict
+(?i)^https://gateway\.36kr\.com/api/mis/sys/skin/ reject-dict
+
+[MITM]
+hostname = %APPEND% gateway.36kr.com, 36kr.com

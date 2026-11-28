@@ -1,0 +1,18 @@
+#!name=豆瓣阅读去广告
+#!desc=移除开屏广告、弹窗广告、热门搜索、热搜榜。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DoubanRead.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://read\.douban\.com/api/v2/ads/ reject-dict
+(?i)^https://read\.douban\.com/api/v2/popup$ reject-dict
+(?i)^https://read\.douban\.com/api/v2/search/hot_words$ reject-dict
+(?i)^https://read\.douban\.com/api/v2/search/hot_charts$ reject-dict
+(?i)^https://read\.douban\.com/api/v2/search/rec_urls$ reject-dict
+
+[MITM]
+hostname = %APPEND% read.douban.com

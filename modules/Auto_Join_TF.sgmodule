@@ -1,0 +1,24 @@
+#!name=自动加入TestFlight
+#!desc=自动监控TestFlight名额，一旦有新的名额即刻加入。
+#!author=奶思[https://github.com/fmz200], DecoAri[https://github.com/DecoAri], xream[https://github.com/xream]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TestFlight.png
+#!category=定时任务
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+# 转换注记：参数 App_ID 来自头部 #!input 声明、无默认值，已按空值冻结，使用前需改 argument
+# 原插件参数（Surge 无图形开关，已冻结为默认值；要改请改各脚本行 argument= 里的对应值）：
+#   CaptureAccountToken（switch）默认=false — 捕获账号令牌：此开关控制插件是否捕获账户令牌
+#   RunTask（switch）默认=false — 自动加入TF：此开关控制是否启动定时任务
+#   RunMonitor（switch）默认=true — 监控TF位置：此开关控制是否启动定时任务
+#   TaskCron（input）默认=0 0/2 * * * ? — 加入TF定时参数：这里需要输入符合CRON表达式的参数
+#   TaskMonitor（input）默认=0 * * * * ? — 监控TF定时参数：这里需要输入符合CRON表达式的参数
+#   App_ID（input）默认=：头部声明的参数，无默认值，需自行填
+
+[Rule]
+DOMAIN, testflight.apple.com, PROXY
+
+[Script]
+# [默认关闭·与原插件一致] 获取账号令牌 = type=http-request, pattern=(?i)^https?://testflight\.apple\.com/v3/accounts/.*/apps$, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/CaptureAccountToken.js
+# [默认关闭·与原插件一致] 自动加入TF = type=cron, cronexp="0/2 * * * *", script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/AutoJoinTF.js, timeout=600
+监控TF位置 = type=cron, cronexp="* * * * *", script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/AutoMonitorTF.js, timeout=30

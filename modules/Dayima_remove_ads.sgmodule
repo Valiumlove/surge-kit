@@ -1,0 +1,18 @@
+#!name=大姨妈月经期助手去广告
+#!desc=移除信息流广告，精简首页金刚位及我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Dayima.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/forumapi\.yoloho\.com\/index\/recommend\/listV\d\?/i then response.json.jq(".recommendList |= map(select(.voType == 0))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/dataapi\.yoloho\.com\/tool\/bubble\/event\/new\/iconList\?/i then response.json.jq(".data |= map(select(.id == 21 or .id == 23 or .id == 24 or .id == 40))")
+(?i)^https://forumapi\.yoloho\.com/topic/relate/recommend/flow/getList\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/dataapi\.yoloho\.com\/tool\/card\/mine\/app\?/i then response.json.jq(".data |= map(select(.type == \"1\"))")
+(?i)^https://shop18476221\.m\.youzan\.com/wscshop/showcase/feature\? reject
+
+[MITM]
+hostname = %APPEND% forumapi.yoloho.com, dataapi.yoloho.com, shop18476221.m.youzan.com

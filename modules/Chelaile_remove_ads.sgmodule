@@ -1,0 +1,27 @@
+#!name=车来了去广告
+#!desc=清洗配置，移除开屏广告、首页金刚位、文章推荐，精简我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Chelaile.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[Rule]
+DOMAIN, ad.chelaile.net.cn, REJECT
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/home\?/i then response.body.mock("json", "**YGKJ{\"jsonr\":{\"status\":\"00\",\"data\":{\"advertList\":[{\"id\":106,\"title\":\"站点地图\",\"iconUrl\":\"https://image3.chelaile.net.cn/89iIqxaM.png\",\"linkUrl\":\"\",\"adType\":5,\"showRedDot\":0,\"updateTime\":0,\"appId\":\"\",\"appPath\":\"\",\"bubbleOrder\":0,\"h5Type\":0},{\"id\":1,\"title\":\"地铁\",\"iconUrl\":\"https://image3.chelaile.net.cn/rewrLCWY.png\",\"linkUrl\":\"https://web.chelaile.net.cn/metro/index.html?h5_stats_referer=icon\",\"adType\":2,\"showRedDot\":0,\"updateTime\":0,\"appId\":\"\",\"appPath\":\"\",\"bubbleOrder\":0,\"h5Type\":0}]}}}YGKJ##", 200)
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.chelaile\.net\.cn\/goocity\/flowPos\/listByPos\?/i then response.body.mock("json", "**YGKJ{}YGKJ##", 200)
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/web\.chelaile\.net\.cn\/api\/operative_position\/infoflow\/getInfo\?/i then response.body.mock("json", "**YGKJ{}YGKJ##", 200)
+(?i)^https://cdn\.web\.chelaile\.net\.cn/info-flow/index\.html\? reject
+(?i)^https://image3\.chelaile\.net\.cn/hw6u6LYY\.png$ reject-img
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.chelaile\.net\.cn\/led-weather\/v\d\/condition_brief\?/i then response.body.mock("json", "**YGKJ{}YGKJ##", 200)
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.chelaile\.net\.cn\/goocity\/config\/notices\?/i then response.body.mock("json", "**YGKJ{}YGKJ##", 200)
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.chelaile\.net\.cn\/encourage\/activity\/control\?/i then response.body.mock("json", "**YGKJ{}YGKJ##", 200)
+
+[Script]
+清洗配置 = type=http-response, pattern=(?i)^https://api\.chelaile\.net\.cn/bus-side/appToggle/getStatus\?, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/Chelaile_remove_ads.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% api.chelaile.net.cn, web.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn

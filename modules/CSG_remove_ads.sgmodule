@@ -1,0 +1,16 @@
+#!name=南网在线去广告
+#!desc=移除首页推广，精简搜索页和我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CSG.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/95598\.csg\.cn\/mp\/mpaas\/mgw\.htm$/i then response.json.jq("if .info | contains(\"RUBIK-TRACEID:\") then .scene.page.areas |= map(select(.areaId | test(\"kingkong_|9grid_|message_|nearmap_|recommend_\"))) else . end")
+(?i)^https://95598\.csg\.cn/mp/ucs/ma/zt/content/queryHotInformations$ reject-dict
+(?i)^https://95598\.csg\.cn/mp/mpaas/rubik/openapi/rubik/mobile/getRubikScene$ reject-dict
+
+[MITM]
+hostname = %APPEND% 95598.csg.cn

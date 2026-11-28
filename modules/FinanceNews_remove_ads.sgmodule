@@ -1,0 +1,24 @@
+#!name=华尔街见闻去广告
+#!desc=移除开屏广告、文末广告、信息流广告，精简底栏。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FinanceNews.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://api-one-wscn\.awtmt\.com/apiv1/advertising/ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/kvconfig\/items\/tabbarconfig1$/i then response.json.jq(".data.items |= [.[] | select(.key == \"news\" or .key == \"live\")]")
+(?i)^https://api-one-wscn\.awtmt\.com/apiv1/kvconfig/items/search_keywords_wscnvip$ reject-dict
+(?i)^https://api-one-wscn\.awtmt\.com/apiv1/search/hotsearch\? reject-dict
+(?i)^https://api-one-wscn\.awtmt\.com/apiv1/content/articles/hot\? reject-dict
+(?i)^https://wallstreetcn\.com/app-faas/coupon/user/search/popup$ reject-dict
+(?i)^https://api-one-wscn\.awtmt\.com/apiv1/content/lives/relateddata/ reject-dict
+(?i)^https://api-one-wscn\.awtmt\.com/apiv1/content/articles/relateddata/ reject-dict
+(?i)^https://api-one-wscn\.awtmt\.com/apiv1/content/carousel/information-flow\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api-one-wscn\.awtmt\.com\/apiv1\/content\/articles\//i then response.json.delete("data.recommend_vip_img_uri")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api-one-wscn\.awtmt\.com\/\/apiv1\/kvconfig\/items\/membersrights$/i then response.json.delete("data.vip_article")
+
+[MITM]
+hostname = %APPEND% api-one-wscn.awtmt.com

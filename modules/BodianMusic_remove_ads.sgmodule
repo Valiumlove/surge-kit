@@ -1,0 +1,33 @@
+#!name=波点音乐去广告
+#!desc=精简应用配置，禁用P2P传输。移除开屏广告、横幅推广、悬浮广告、歌曲广告、商城入口、搜索推广、评论区推广、试听语音提醒。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BodianMusic.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://bd-api\.kuwo\.cn/api/(play|service|advert)/advert/ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/conf\/all\?/i then response.json.delete(["data.groupSign.adStartAppDialog", "data.groupSign.adGuideTest", "data.groupSign.playTips", "data.groupSign.adExitChange", "data.conf.adGuidePopCount", "data.conf.adDownListOpen"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/conf\/all\?/i then response.json.replace(["data.conf.flowControlConfig.uploadEnable", "data.conf.flowControlConfig.p2pEnable"], [false, false])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/ab-bodian\.kuwo\.cn\/abtest\/ui\/info\?/i then response.json.delete(["data.mapTestInfo.CommentADPosition", "data.mapTestInfo.DiscoverADPosition", "data.mapTestInfo.DownloadAd", "data.mapTestInfo.FreeModVoiceReminder", "data.mapTestInfo.GamesTrans", "data.mapTestInfo.bodianmvdialog", "data.mapTestInfo.MvTryShowAds", "data.mapTestInfo.insert"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene\?/i then response.json.delete(["data.iosP2PCacheEnable", "data.warmStartDialog", "data.adsNotFinishVipPop4DayInterval"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/global\/config\/scene\?/i then response.json.replace(["data.showShopEntry", "data.iosP2pEnableSendDataLimit"], [false, 1])
+(?i)^https://bd-api\.kuwo\.cn/api/service/banner/ reject-dict
+(?i)^https://bd-api\.kuwo\.cn/api/ucenter/vip/give/config\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/search\/topic\/word\/list\?/i then response.json.delete(["data.hotTopic", "data.searchFind", "data.globalJumpInfo", "data.hotWord"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/home\/index\?/i then response.json.jq(".data.moduleList |= map(select(.type | tostring | (. != \"8\" and . != \"1\")))")
+(?i)^https://bd-api\.kuwo\.cn/api/service/home/module\?.*&moduleId=6 reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/service\/music\/recommendList\?/i then response.json.jq(".data.musicList[] |= del(.showAd)")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/comments\/v3\/topInfo\?/i then response.json.delete(["data.putao", "data.bannerVos"])
+(?i)^https://bd-api\.kuwo\.cn/api/pay/vip/lowPriceText\? reject-dict
+(?i)^https://bd-api\.kuwo\.cn/api/service/global/config/vipEnter\? reject-dict
+(?i)^https://bd-api\.kuwo\.cn/api/popup/ reject-dict
+(?i)^https://bd-api\.kuwo\.cn/api/pay/vip/invitation/swell/popup\? reject-dict
+(?i)^https://bd-api\.kuwo\.cn/api/service/version/popup\? reject-dict
+(?i)^https://bd-api\.kuwo\.cn/api/pay/vip/invitation/assist/popup\? reject-dict
+(?i)^https://bd-api\.kuwo\.cn/api/pay/h5/common/popup\? reject-dict
+
+[MITM]
+hostname = %APPEND% bd-api.kuwo.cn

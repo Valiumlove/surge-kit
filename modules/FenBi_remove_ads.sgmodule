@@ -1,0 +1,26 @@
+#!name=粉笔去广告
+#!desc=移除开屏广告、弹窗广告、悬浮广告、热门搜索，移除底栏皮肤，精简我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/FenBi.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://keapi\.fenbi\.com/app/(iphone|ipad)/position_resource/get_banners\? reject-dict
+(?i)^https://market-api\.fenbi\.com/(iphone|ipad)/v1/assistant/info\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/keapi\.fenbi\.com\/app\/(iphone|ipad)\/position_resource\/get_home_banners\?.*position_resource_type=1/i then response.body.mock("json", "{\"code\":1,\"msg\":\"\",\"data\":{\"positionResourceType\":1,\"payload\":{\"items\":[{\"id\":17868,\"courseSetId\":2,\"content\":\"妹子图\",\"imageUrl\":\"https://i.im.ge/2025/11/24/4DrVp0.mm.png\",\"url\":\"null\",\"redirectType\":1,\"ordinal\":8,\"createdTime\":1746799144383,\"startTime\":1759850171000,\"endTime\":4070880000000,\"type\":0,\"bizType\":4}],\"count\":1}}}", 200)
+(?i)^https://keapi\.fenbi\.com/app/(iphone|ipad)/position_resource/get_home_banners\?.*position_resource_type=2 reject-dict
+(?i)^https://keapi\.fenbi\.com/app/iphone/\w+/reddot\? reject-dict
+(?i)^https://ke\.fenbi\.com/(iphone|ipad)/v3/timetable/today_with_public_episodes\? reject-dict
+(?i)^https://hera-webapp\.fenbi\.com/(iphone|ipad)/topic/hotquery/list\? reject-dict
+(?i)^https://hera-webapp\.fenbi\.com/(iphone|ipad)/explore/consts\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/hera-webapp\.fenbi\.com\/(iphone|ipad)\/recommend\/info\?/i then response.json.delete("data.rollingBanner")
+(?i)^https://hera-webapp\.fenbi\.com/(iphone|ipad)/announcement/hotquery/list\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/ke\.fenbi\.com\/(iphone|ipad)\/v3\/apps\/config\?/i then response.json.delete(["data.bottomIconInfos.position.iconDefaultUrl", "data.bottomIconInfos.position.iconSelectedUrl", "data.bottomIconInfos.position.nightModeIconDefaultUrl", "data.bottomIconInfos.position.nightModeIconSelectedUrl"])
+(?i)^https://ke\.fenbi\.com/(iphone|ipad)/v3/user_member/entry\? reject-dict
+(?i)^https://market-api\.fenbi\.com/(iphone|ipad)/v1/assistant/my\? reject-dict
+
+[MITM]
+hostname = %APPEND% keapi.fenbi.com, market-api.fenbi.com, ke.fenbi.com, hera-webapp.fenbi.com

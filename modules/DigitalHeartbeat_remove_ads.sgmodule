@@ -1,0 +1,20 @@
+#!name=数字心动去广告
+#!desc=移除开屏广告、首页顶部标签、轮播图、悬浮挂件、热门搜索、信息流广告。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DigitalHeartbeat.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api-changzheng\.chinaath\.com\/changzheng-common-proxy-api\/api\/advertising\/proxy\/getOpenScreenAdvertising$/i then response.json.replace("data.advertisingList", "[]")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api-changzheng\.chinaath\.com\/changzheng-race-proxy-api\/api\/home\/page\/getBrand$/i then response.json.jq(".data |= map(select(.advertisementName == \"路跑赛事\" or .advertisementName == \"线上赛\" or .advertisementName == \"越野赛事\"))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api-changzheng\.chinaath\.com\/changzheng-race-proxy-api\/api\/home\/page\/get$/i then response.json.delete(["data.topHotSearchList", "data.bannerListTwo", "data.textAdvertisementList"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api-changzheng\.chinaath\.com\/changzheng-race-proxy-api\/api\/home\/page\/get$/i then response.json.jq(".data.recommendList |= map(select(.raceAdList | not or length == 0))")
+(?i)^https://api-changzheng\.chinaath\.com/changzheng-basic-center-api/api/appConfigBanner/listBannerRelease\? reject-dict
+(?i)^https://api-changzheng\.chinaath\.com/changzheng-content-center-api/api/global/search/hotSearch/list$ reject-dict
+(?i)^https://api-changzheng\.chinaath\.com/changzheng-basic-center-api/api/advertisement/ reject-dict
+
+[MITM]
+hostname = %APPEND% api-changzheng.chinaath.com

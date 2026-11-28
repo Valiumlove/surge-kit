@@ -1,0 +1,35 @@
+#!name=凤凰新闻去广告
+#!desc=移除皮肤、开屏广告、信息流广告、文末广告、视频流广告、评论区广告，移除信息流订阅号文章、文末推荐阅读，精简我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ifengNews.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://nine\.ifeng\.com/adPreload\? reject-dict
+(?i)^https://nine\.ifeng\.com/startUpAdPrestrainList\? reject-dict
+(?i)^https://nine\.ifeng\.com/startUpAddAd\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/config\.nine\.ifeng\.com\/news\/cow\?/i then response.json.jq(".bottomNav|=map(select(.NavId==\"bottomNavNews\" or .NavId==\"bottomNavMine\"))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/config\.nine\.ifeng\.com\/news\/cow\?/i then response.json.delete("zip_url")
+(?i)^https://config\.nine\.ifeng\.com/news/h5prepublish\? reject
+(?i)^https://nine\.ifeng\.com/searchhotwordsrollv\d\? reject-dict
+(?i)^https://nine\.ifeng\.com/searchvideohotwordsroll\? reject-dict
+(?i)^https://nine\.ifeng\.com/searchHotwordsReact\? reject-dict
+(?i)^https://user\.iclient\.ifeng\.com/active_task/channel\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/config\.nine\.ifeng\.com\/news\/channel\?/i then response.json.jq(".defaultChannel |= map(select(.id == \"commenterch\" or .id == \"sy\" or .id == \"vipchannel\" or .id == \"rank_hot_merge\" or .id == \"rtnews\" or .id == \"sp\" or .id == \"mil\" or .id == \"finance\" or .id == \"history\" or .id == \"momentsnew\" or .id == \"taihai\" or .id == \"focusnews\" or .id == \"rcmd\" or .id == \"tw\" or .id == \"HK\" or .id == \"dawanqu1\"))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/config\.nine\.ifeng\.com\/news\/channel\?/i then response.json.delete(["more", "youngChannel"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/nine\.ifeng\.com\/headline\?/i then response.json.jq("walk(if type == \"object\" and has(\"item\") and (.item | type == \"array\") then .item |= map(select(.type == \"phvideo\" or .type == \"doc\" or .type == \"phreclist\")) else . end)")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/nine\.ifeng\.com\/getNewsDocs\?/i then response.json.delete(["body.showAdvert", "body.adData"])
+(?i)^https://nine\.ifeng\.com/newRelatedDocs\? reject-dict
+(?i)^https://nine\.ifeng\.com/getdocbackinfo\? reject-dict
+(?i)^https://user\.iclient\.ifeng\.com/event_protal/list_lite\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/nine\.ifeng\.com\/phoenixTvChannel\?/i then response.json.jq("map(if has(\"item\") then .item|=map(select(.type==\"columnfastmessagescroll\" or .type==\"phvideo\" or .type==\"videoseriesrecommendmarquee\" or .type==\"short\")) else . end)")
+(?i)^https://nine\.ifeng\.com/adVideoImmersionWindow\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/nine\.ifeng\.com\/videoimmersionlistv\d\?/i then response.json.jq("map(if has(\"item\") then .item|=map(select(.type==\"miniVideo\" or .type==\"phvideo\")) else . end)")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/nine\.ifeng\.com\/shortList\?/i then response.json.jq("map(.item|=map(select(.type==\"short\")))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/comment\.ifeng\.com\/v\d\/get\/commentlist\?/i then response.json.jq("del(.comments[] | select(.type == \"advert\"))")
+
+[MITM]
+hostname = %APPEND% nine.ifeng.com, config.nine.ifeng.com, user.iclient.ifeng.com, comment.ifeng.com

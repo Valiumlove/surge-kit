@@ -1,0 +1,25 @@
+#!name=百度文库去广告
+#!desc=移除开屏广告、横幅广告、弹窗广告、信息流推广、搜索发现、热门搜索、资料库搜索推荐，精简我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduWenku.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://appwk\.baidu\.com/xpage/interface/wknaad\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/appwk\.baidu\.com\/appapi\/index\/home\?/i then response.json.delete(["data.bannerInfo", "data.bannerList", "data.bannerListV2"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/(appwk|tanbi)\.baidu\.com\/gsula\/sula\/syncmrecall$/i then response.json.delete("data.items")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/appwk\.baidu\.com\/appapi\/index\/tab\?/i then response.json.delete("data")
+(?i)^https://appwk\.baidu\.com/appapi/search/hot\? reject-dict
+(?i)^https://appwk\.baidu\.com/naapi/search/wkhotwords\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/appwk\.baidu\.com\/appapi\/forum\/feed\?reqMode=wenkuapp_main_feed/i then response.json.delete("data")
+(?i)^https://appwk\.baidu\.com/appapi/task/viptasklist\? reject-dict
+(?i)^https://appwk\.baidu\.com/activity/interface/wkapppopup\? reject-dict
+(?i)^https://appwk\.baidu\.com/appapi/abg/index\? reject-dict
+(?i)^https://appwk\.baidu\.com/naapi/recommend/recommenddoc\? reject-dict
+(?i)^https://appwk\.baidu\.com/naapi/recommend/vipdoccard\? reject-dict
+
+[MITM]
+hostname = %APPEND% appwk.baidu.com, tanbi.baidu.com

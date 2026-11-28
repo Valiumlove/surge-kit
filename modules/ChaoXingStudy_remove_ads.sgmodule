@@ -1,0 +1,20 @@
+#!name=学习通去广告
+#!desc=移除开屏广告、横幅推广，精简校园补给站频道。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChaoXingStudy.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\?/i then response.json.delete("data.ad")
+(?i)^https://home-yd\.chaoxing\.com/apis/data/getAdsRecommend\? reject-dict
+(?i)^https://home-yd\.chaoxing\.com/apis/banner/getConfigInfoForXsqy\? reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/apps\.chaoxing\.com\/apis\/home\/getHpXsqy\.jspx\?/i then response.json.jq(".data.list |= map(select(.pid == 4 or .pid == 44)) | .data.list_xsqy |= map(select(.pid == 4 or .pid == 44)) | .data.list_xysqbj |= map(select(.pid == 4 or .pid == 44)) | .data.lanmu |= map(select(.id == 4 or .id == 44))")
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/apps\.chaoxing\.com\/apis\/home\/getHpXsqy\.jspx\?/i then response.json.delete("data.list_timeapp")
+(?i)^https://groupyd2\.chaoxing\.com/apis/activity/getActivitys_attention\? reject-dict
+(?i)^https://appswh\.chaoxing\.com/apis/activity/getNoteTopicList\? reject-dict
+
+[MITM]
+hostname = %APPEND% learn.chaoxing.com, home-yd.chaoxing.com, apps.chaoxing.com, groupyd2.chaoxing.com, appswh.chaoxing.com
