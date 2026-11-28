@@ -1,0 +1,24 @@
+#!name=Script-Hub
+#!desc=将其他工具的Rewrite、Rule和JavaScript资源转换为Loon能识别的格式，使用前请在本插件的详情页面为[PROXY]项分配代理策略。在插件列表中点击此插件上的链接查看使用方法。
+#!author=xream[https://github.com/xream], Keywos[https://github.com/Keywos], CKYB[https://github.com/CKYB], 小白脸
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Script-Hub.png
+#!category=资源转换
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+# 转换注记：参数 Parser_http_timeout 来自头部 #!input 声明、无默认值，已按空值冻结，使用前需改 argument；参数 ScriptHub通知 来自头部 #!select 声明、无默认值，已按空值冻结，使用前需改 argument
+# 原插件参数（Surge 无图形开关，已冻结为默认值；要改请改各脚本行 argument= 里的对应值）：
+#   Parser_http_timeout（input）默认=：头部声明的参数，无默认值，需自行填
+#   ScriptHub通知（select）默认=开启通知：头部声明的参数，无默认值，需自行填
+
+[Rule]
+DOMAIN, scripthub.vercel.app, PROXY
+
+[Script]
+前端界面 = type=http-request, pattern=(?i)^https?://script\.hub/($|edit/|reload), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/script-hub.js, timeout=300
+Rewrite转换 = type=http-request, pattern=(?i)^https?://script\.hub/file/_start_/.+type=(?:qx-rewrite|surge-module|loon-plugin|all-module), script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/Rewrite-Parser.js, timeout=300
+Rule转换 = type=http-request, pattern=(?i)^https?://script\.hub/file/_start_/.+type=rule-set, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/rule-parser.js, timeout=300
+JavaScript转换 = type=http-request, pattern=(?i)^https?://script\.hub/convert/, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/script-converter.js, timeout=300
+
+[MITM]
+hostname = %APPEND% script.hub, *.script.hub

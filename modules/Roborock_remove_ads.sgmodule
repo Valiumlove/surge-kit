@@ -1,0 +1,17 @@
+#!name=Roborock去广告
+#!desc=移除横幅、活动推广、机器人图标，精简服务中心。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Roborock.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://cniot\.roborock\.com/api/v1/activity/banner/list$ reject-dict
+(?i)^https://cniot\.roborock\.com/api/v1/activity/latest$ reject-dict
+(?i)^https://cniot\.roborock\.com/api/v1/app/theme/device/icon\? reject
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.roborock\.com\/v2\/h5\.page\.item\.info\?id=4115$/i then response.json.jq(".data |= map(select(.title == \"常用功能\"))")
+
+[MITM]
+hostname = %APPEND% cniot.roborock.com, api.roborock.com

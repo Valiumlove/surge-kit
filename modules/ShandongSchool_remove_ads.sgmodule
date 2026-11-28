@@ -1,0 +1,28 @@
+#!name=闪动校园去广告
+#!desc=精简首页和底部导航
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ShandongSchool.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://api\.huachenjie\.com/run-front/ad/ reject-dict
+(?i)^https://api\.huachenjie\.com/run-front/api/union/ad/ reject-dict
+(?i)^https://api\.huachenjie\.com/run-front/home/getAdPopup$ reject-dict
+(?i)^https://api\.huachenjie\.com/run-front/street/listRecommendBanner$ reject-dict
+(?i)^https://api\.huachenjie\.com/run-front/street/listThemeBanner$ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.huachenjie\.com\/run-front\/home\/homePage\/config$/i then response.json.jq(".data.functionEntries |= map(select(.name == \"运动\" or .name == \"空间\")) | del(.data.seaview)")
+(?i)^https://api\.huachenjie\.com/run-front/api/home/activityEntry$ reject-dict
+(?i)^https://api\.huachenjie\.com/run-front/home/promoSlots/config$ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.huachenjie\.com\/run-front\/api\/user\/cs\/index$/i then response.json.delete("data.bannerList")
+(?i)^https://api\.huachenjie\.com/run-front/api/channel/subject/hotspot/rank$ reject-dict
+(?i)^https://api\.huachenjie\.com/run-front/api/jackpot/award/home$ reject-dict
+(?i)^https://api\.huachenjie\.com/run-front/api/jackpot/award/lotteryPage$ reject-dict
+(?i)^https://api\.huachenjie\.com/run-front/api/jackpot/award/list$ reject-dict
+(?i)^https://api\.huachenjie\.com/run-front/api/mall/goods/recommend/pagePointsGoodsList$ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.huachenjie\.com\/run-front\/common\/bottom-bar\/redDot$/i then response.json.delete("data.inspiration")
+
+[MITM]
+hostname = %APPEND% api.huachenjie.com
