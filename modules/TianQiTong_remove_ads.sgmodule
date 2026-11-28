@@ -1,0 +1,19 @@
+#!name=天气通去广告
+#!desc=移除开屏广告、横幅广告、弹窗广告，精简底栏及我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TianQiTong.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://forecast\.sina\.cn/app/overall/switch\.php\? reject-dict
+(?i)^https://tqt\.weibo\.cn/business/advert/ reject-dict
+(?i)^https://tqt\.weibo\.cn/user/device/ad_multi_star\? reject-dict
+(?i)^https://tqt\.weibo\.cn/operation/activity/ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/tqt\.weibo\.cn\/master\/nav\/tab\?/i then response.json.jq("map(.tabs|=map(select(.type==\"weather\" or .type==\"radar\" or .type==\"my\")))")
+(?i)^https://tqt\.weibo\.cn/api/user/user/\d\.\d/\?method=personal_center$ reject-dict
+
+[MITM]
+hostname = %APPEND% forecast.sina.cn, tqt.weibo.cn

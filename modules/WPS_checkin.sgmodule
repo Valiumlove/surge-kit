@@ -1,0 +1,22 @@
+#!name=WPS每日签到
+#!desc=WPS每日签到并兑换会员，需要进入此插件的主页链接，阅读使用说明操作。
+#!author=小白脸
+#!homepage=https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/WPS/README.md
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WPS.png
+#!category=签到
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+# 原插件参数（Surge 无图形开关，已冻结为默认值；要改请改各脚本行 argument= 里的对应值）：
+#   CaptureCookie（switch）默认=false — 捕获Cookie：此开关控制插件是否捕获Cookie
+#   AK（input）默认= — 百度API Key：这里需要输入有效的百度API Key
+#   SK（input）默认= — 百度Secret Key：这里需要输入有效的百度Secret Key
+#   DAY（input）默认=1 — 兑换天数：每日签到时自动兑换的天数，可不做更改。
+#   MAX_RETRIES（input）默认=5 — 失败重试次数：仅允许填写阿拉伯数字
+#   CRONEXP（input）默认=0 8 * * * — 定时参数：这里需要输入符合CRON表达式的参数
+
+[Script]
+# [默认关闭·与原插件一致] 捕获Cookie = type=http-request, pattern=(?i)^https://moapi\.wps\.cn/app/ios/v1/app$, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/WPS_checkin.js, requires-body=true
+WPS每日签到 = type=cron, cronexp="0 8 * * *", script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/WPS_checkin.js, timeout=120, argument={"AK": "", "SK": "", "MAX_RETRIES": 5}
+
+[MITM]
+hostname = %APPEND% moapi.wps.cn

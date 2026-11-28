@@ -1,0 +1,18 @@
+#!name=飞猪旅行去广告
+#!desc=移除开屏广告、精简我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TaobaoTravel.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.fliggy\.crm\.screen\.allresource/ reject-dict
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.fliggy\.crm\.screen\.predict/ reject-dict
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.fliggy\.tripzoo\.new\.couponlist/ reject-dict
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.trip\.my\.recommendcard/ reject-dict
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds/ reject-dict
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com

@@ -1,0 +1,18 @@
+#!name=小桔充电去广告
+#!desc=移除横幅广告、弹窗广告，精简我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaojukejiCharge.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://energy\.xiaojukeji\.com/energy/hummer/api/resource/display($|\?) reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/energy\.xiaojukeji\.com\/am\/marketing\/api\/member\/facade\/charge\/personal\/center\?/i then response.json.delete("data")
+(?i)^https://energy\.xiaojukeji\.com/lego/api/orderSprint/stair/info($|\?) reject-dict
+(?i)^https://energy\.xiaojukeji\.com/station-api/search/preWords$ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/am\.didistatic\.com\/static\/am\/cf-terminal\/epower\/epower-thanos-app\/\d+\.\d+\.\d+\/pages\/people\/index\.js$/i then response.body.mock_file("text", "https://kelee.one/Resource/JavaScript/XiaojukejiCharge/XiaojukejiCharge_remove_ads.js", 200)
+
+[MITM]
+hostname = %APPEND% energy.xiaojukeji.com, am.didistatic.com

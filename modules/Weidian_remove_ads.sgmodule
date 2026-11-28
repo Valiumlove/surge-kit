@@ -1,0 +1,29 @@
+#!name=微店去广告
+#!desc=移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weidian.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://thor\.weidian\.com/ares/home\.splash/ reject-dict
+(?i)^https://thor\.weidian\.com/warlock/recommend\.guessULike/ reject-dict
+(?i)^https://thor\.weidian\.com/poseidon/exhibit\.spaceJson/ reject-dict
+(?i)^https://thor\.weidian\.com/ares/app\.dialog/ reject-dict
+(?i)^https://thor\.weidian\.com/warlock/recommend\.guessULike/ reject-dict
+(?i)^https://thor\.weidian\.com/feedserver/feed\.similarRecFeeds/ reject-dict
+(?i)^https://thor\.weidian\.com/faith/search\.hotRecShadowWord/ reject-dict
+(?i)^https://thor\.weidian\.com/faith/search\.getProcessTopics/ reject-dict
+(?i)^https://thor\.weidian\.com/feedserver/feed\.listGoodUsers/ reject-dict
+(?i)^https://thor\.weidian\.com/feedserver/feed\.myFollow/ reject-dict
+(?i)^https://thor\.weidian\.com/ares/recommend\.getSpecialFocusList/ reject-dict
+(?i)^https://thor\.weidian\.com/ares/collect\.recommendShop/ reject-dict
+
+[Script]
+配置修改 = type=http-response, pattern=(?i)^https://thor\.weidian\.com/appconf/getAppConfig/, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/getAppConfig.js, requires-body=true, binary-body-mode=true
+精简钱包区 = type=http-response, pattern=(?i)^https://thor\.weidian\.com/wgs/wallet\.query\.order\.entrance/, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/wallet.js, requires-body=true, binary-body-mode=true
+
+[MITM]
+hostname = %APPEND% thor.weidian.com

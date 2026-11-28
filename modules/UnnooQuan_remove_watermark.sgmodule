@@ -1,0 +1,14 @@
+#!name=知识星球去水印
+#!desc=移除内容的水印编号
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/UnnooQuan.png
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/api\.zsxq\.com\/v2\/groups\/\d+$/i then response.json.replace("resp_data.group.policies.enable_watermark", false)
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/articles\.zsxq\.com\/inline_form\/id_[a-z0-9]+\.html/i then response.body.replace(/name="group_enable_watermark"\x20value="true"/, "name=\"group_enable_watermark\" value=\"false\"")
+
+[MITM]
+hostname = %APPEND% api.zsxq.com

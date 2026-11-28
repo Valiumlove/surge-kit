@@ -1,0 +1,20 @@
+#!name=TeraBox去广告
+#!desc=移除开屏广告、应用内悬浮窗、弹窗广告及横幅广告。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TeraBox.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[Rule]
+DOMAIN, ymg-api.terabox.com, REJECT
+
+[URL Rewrite]
+(?i)^https://www\.terabox\.com/adx/ reject-dict
+(?i)^https://www\.terabox\.com/api/ad/ reject-dict
+(?i)^https://www\.terabox\.com/api/page/tips\? reject-dict
+(?i)^https://www\.terabox\.com/rest/1\.0/task/common/inttips\? reject-dict
+
+[MITM]
+hostname = %APPEND% www.terabox.com

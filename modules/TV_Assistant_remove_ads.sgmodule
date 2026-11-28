@@ -1,0 +1,21 @@
+#!name=乐播投屏去广告
+#!desc=移除开屏广告、首页横幅推广、全网全网热投榜，移除我的页面横幅推广。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TV_Assistant.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://saas\.hpplay\.cn/api/lebo-desk/endpoint/app-resource/app_home_pop_up reject-dict
+(?i)^https://saas\.hpplay\.cn/api/lebo-desk/endpoint/app-resource/app_home_tips reject-dict
+(?i)^https://saas\.hpplay\.cn/api/lebo-desk/endpoint/app-resource/app_index_operate2 reject-dict
+(?i)^https://saas\.hpplay\.cn/api/lebo-rabbit/app-card/list reject-dict
+(?i)^https://saas\.hpplay\.cn/api/lebo-desk/endpoint/app-resource/app-user-banner reject-dict
+
+[Script]
+移除底栏视频标签 = type=http-response, pattern=(?i)^https://saas\.hpplay\.cn/api/lebo-desk/endpoint/app-resource/app_tab_red_dot\?user-tag=1$, script-path=https://raw.githubusercontent.com/Valiumlove/surge-kit/main/scripts/TV_Assistant_remove_ads.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% saas.hpplay.cn

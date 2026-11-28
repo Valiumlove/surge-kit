@@ -1,0 +1,17 @@
+#!name=TestFlight地区解锁
+#!desc=解除TestFlight的区域限制，支持tvOS。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TestFlight.png
+#!category=功能增强
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[Rule]
+DOMAIN, testflight.apple.com, PROXY
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] request if ${url} ~= /^https?:\/\/testflight\.apple\.com\/v\d\/accounts\/.+?\/install$/i then request.body.replace(/"storefrontId"\x20:\x20"\d{6}-\d{2},\d{2}",/, "\"storefrontId\":\"143441-19,29\",")
+
+[MITM]
+hostname = %APPEND% testflight.apple.com

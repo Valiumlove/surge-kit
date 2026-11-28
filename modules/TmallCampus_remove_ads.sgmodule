@@ -1,0 +1,19 @@
+#!name=天猫校园去广告
+#!desc=移除广告配置、开屏广告、弹窗广告、AI助手、促销模块，精简我的页面。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TmallCampus.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[URL Rewrite]
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.tmall\.campus\.guide\.advertising\.config\.list/ reject-dict
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.tmall\.campus\.ai\.agent\.assistant\.settings\.get/ reject-dict
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.tmall\.campus\.guide\.delivering\.recall\.general\.data\.query/ reject-dict
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.tmall\.campus\.guide\.app\.home\.pop\.get/ reject-dict
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.kangaroo\.core\.service\.route\.fixrespagerecommend\//i then response.json.delete(["data.resultValue.data.normal-banner-resource-code", "data.resultValue.data.feeds-channel-code"])
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.tmall\.campus\.guide\.app\.userprofile\.framework\.v\d\//i then response.json.jq("del(.data.memberBenefit, .data.memberBenefitNew) | .data.moduleSorts |= map(select(. != \"memberBenefit\" and . != \"memberBenefitNew\"))")
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com

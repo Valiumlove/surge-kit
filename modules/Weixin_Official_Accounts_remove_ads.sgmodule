@@ -1,0 +1,18 @@
+#!name=微信公众号去广告
+#!desc=过滤微信公众号广告
+#!author=RuCu6[https://github.com/RuCu6]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weixin.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[Rule]
+DOMAIN-SUFFIX, wxs.qq.com, REJECT
+
+[URL Rewrite]
+(?i)^https://mp\.weixin\.qq\.com/mp/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\? reject-dict
+(?i)^https://mp\.weixin\.qq\.com/mp/relatedsearchword reject-dict
+
+[MITM]
+hostname = %APPEND% mp.weixin.qq.com

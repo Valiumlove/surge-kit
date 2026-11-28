@@ -1,0 +1,21 @@
+#!name=网易有道词典去广告
+#!desc=移除开屏广告、弹窗广告、右上角推广。
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YoudaoDict.png
+#!category=去广告
+#!date=2026-10-02 13:57:49
+# 由 Loon 插件转换，脚本已改指向自托管仓库（surge-kit/scripts/）；参数已按默认值冻结
+
+[Rule]
+# [未转换·位置异常] ad-sdk-config.youdao.com
+
+[URL Rewrite]
+# [未转换·Loon内置改包，Surge重写无对应] response if ${url} ~= /^https:\/\/dict\.youdao\.com\/homepage\/toolbar\/get\//i then response.json.delete("data.vipTag")
+(?i)^https://dict\.youdao\.com/vip/activity/startup/ reject-dict
+(?i)^https://dict\.youdao\.com/vip/activity/retention/configs\? reject-dict
+(?i)^https://dict\.youdao\.com/vip/activity/retention/match\? reject-dict
+(?i)^https://dict\.youdao\.com/vip/user/paid/guide\? reject-dict
+
+[MITM]
+hostname = %APPEND% dict.youdao.com
